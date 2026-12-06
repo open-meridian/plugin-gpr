@@ -23,9 +23,9 @@ Cite the index as the publishers ask:
 > Caldara, Dario and Matteo Iacoviello (2022), "Measuring Geopolitical
 > Risk," American Economic Review, 112(4), pp. 1194-1225.
 
-and "Data downloaded from https://www.matteoiacoviello.com/gpr.htm on
-<date>". The Connection page shows this citation with the day the file was
-last downloaded.
+and "Data downloaded from https://www.matteoiacoviello.com/gpr.htm on" the
+day you downloaded it. The Connection page shows this citation with the day
+the file was last downloaded.
 
 ## Your due diligence
 
