@@ -1,0 +1,11 @@
+meridian-gpr
+Copyright 2026 Societal Lab Inc.
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The Geopolitical Risk Index this plugin reads is published by Dario Caldara
+and Matteo Iacoviello at https://www.matteoiacoviello.com/gpr.htm, open
+access under a Creative Commons BY licence. Cite: Caldara, Dario and Matteo
+Iacoviello (2022), "Measuring Geopolitical Risk," American Economic Review,
+112(4), pp. 1194-1225. This project is not affiliated with or endorsed by
+the authors or the Federal Reserve Board.

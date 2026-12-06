@@ -1,0 +1,17 @@
+{
+  "about": "Fictitious files in the publishers' layout: no value is theirs.",
+  "answers": {
+    "https://www.matteoiacoviello.com/gpr_files/data_gpr_export.dta": [
+      {
+        "file": "data_gpr_export.dta",
+        "last_modified": "Tue, 01 Dec 2026 14:00:00 GMT",
+        "etag": "\"sample-1\""
+      },
+      {
+        "file": "data_gpr_export_revised.dta",
+        "last_modified": "Fri, 04 Dec 2026 23:43:42 GMT",
+        "etag": "\"sample-2\""
+      }
+    ]
+  }
+}
