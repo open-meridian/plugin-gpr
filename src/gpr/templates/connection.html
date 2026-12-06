@@ -1,0 +1,16 @@
+{#- Connection, at admin: the data role's (meridian/roles/data/connection.html),
+    with the index's nuance at its blocks only -- the head's status; a notice
+    while the file was not read, with why; "File" (the publishers' file as
+    last read) and "Citation" (with the last download's date) as rows of
+    "Key"; and the pace as a row of "Limits and use". The file is polled, so
+    the role draws no "Sessions". No level. -#}
+{% extends "meridian/roles/data/connection.html" %}
+{% import "meridian/kit.html" as kit %}
+{% block status %}{{ kit.status({"state": data.state, "label": data.said, "detail": detail, "at": data.checked_at, "at_label": "Last checked"}) }}{% endblock %}
+{% block vendor_notices %}{% if data.file and data.file.refused %}<div class="notice error" role="status" data-refused>The file was not read: {{ data.file.refused }}. Nothing is recorded from it; the next day's file is read as usual.</div>{% endif %}{% endblock %}
+{% block vendor_rows %}{% if section == "Key" and data.file %}{% set f = data.file %}
+<tr data-file><th scope="row">File</th><td>{{ f.state }}{% if f.months %}: {{ f.months }} months, {{ f.first_month }} to {{ f.last_month }}{% endif %}</td><td class="more"><details class="row-detail" name="facts"><summary aria-label="Details of File">…</summary><div class="row-detail-pop"><h3>File</h3><dl><dt>Address</dt><dd>{{ f.address }}</dd><dt>State</dt><dd>{{ f.state }}{% if f.refused %}: {{ f.refused }}{% endif %}</dd><dt>Last downloaded</dt><dd>{{ (f.downloaded_at|moment) if f.downloaded_at else "Not yet" }}</dd><dt>Last modified</dt><dd>{{ f.last_modified or "Not known yet" }}</dd><dt>Release</dt><dd>{{ ("Stata " ~ f.release) if f.release else "Not read yet" }}</dd><dt>Unchanged since</dt><dd>{{ f.not_modified }} reads</dd><dt>Last error</dt><dd>{{ f.last_error or "None" }}</dd></dl><p class="hint">Read from {{ data.source }}, once a day. Files kept: {{ data.responses_kept }}{% if data.kept_for %}, {{ data.kept_for }}{% endif %}.</p></div></details></td></tr>
+<tr data-citation><th scope="row">Citation</th><td>{{ data.citation }}</td><td class="more"><details class="row-detail" name="facts"><summary aria-label="Details of Citation">…</summary><div class="row-detail-pop"><h3>Citation</h3><p>{{ data.citation }}</p><p class="hint">As the publishers ask, with the day the file was last downloaded.</p></div></details></td></tr>
+{% elif section == "Limits and use" %}
+<tr data-pace><th scope="row">Pace</th><td>One request a day, asking only for a changed file</td><td></td></tr>
+{% endif %}{% endblock %}
