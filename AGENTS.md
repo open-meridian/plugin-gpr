@@ -1,7 +1,7 @@
 # gpr
 
 The Caldara-Iacoviello Geopolitical Risk Index as an Open Meridian data
-plugin, in Python on the open-meridian SDK (0.37.1). It runs beside a
+plugin, in Python on the open-meridian SDK (0.38.0). It runs beside a
 sidecar in a Meridian deployment and records the global index's monthly
 level into the deployment's lake as `DerivedSeries` rows, each its
 publishers' figure, against the deployment's record for the index,
@@ -468,7 +468,7 @@ no bus call.
 - **Tick with `pages.live`.** It serves the view's snapshot and its event
   stream to the kit's `<om-live>`, the changes conflated to one per row
   every 250 ms. The page never polls.
-- **Book records too.** `OrderUpdated`, `PositionChanged` and the other
+- **Book records too.** `OrderChanged`, `PositionChanged` and the other
   records your roles hear keep a view by entity. A page reads the view, not
   `list_orders` on every request.
 
